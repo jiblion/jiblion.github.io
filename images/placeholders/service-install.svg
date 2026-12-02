@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="خدمة تركيب الشاحن">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f6ef"/>
+      <stop offset="100%" stop-color="#e3e8db"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c262d"/>
+      <stop offset="100%" stop-color="#0e151a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g stroke="#0b0f12" stroke-opacity="0.05" stroke-width="1">
+    <path d="M100 0v600M200 0v600M300 0v600M400 0v600M500 0v600M600 0v600M700 0v600"/>
+    <path d="M0 100h800M0 200h800M0 300h800M0 400h800M0 500h800"/>
+  </g>
+  <circle cx="390" cy="290" r="205" fill="#c9f75a" fill-opacity="0.4"/>
+  <path d="M130 500h540" stroke="#0b0f12" stroke-opacity="0.15" stroke-width="3" stroke-linecap="round"/>
+
+  <g>
+    <rect x="264" y="150" width="180" height="260" rx="26" fill="url(#body)"/>
+    <rect x="290" y="178" width="128" height="80" rx="10" fill="#0b0f12" stroke="#c9f75a" stroke-width="2.5"/>
+    <path d="M310 202h52M310 220h80M310 238h36" stroke="#c9f75a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="354" cy="300" r="22" fill="#c9f75a"/>
+    <path d="M357 287l-13 17h9l-4 13 13-17h-9z" fill="#101503"/>
+    <rect x="300" y="344" width="108" height="8" rx="4" fill="#ffffff" fill-opacity="0.14"/>
+  </g>
+
+  <g transform="rotate(-38 560 340)">
+    <rect x="516" y="300" width="90" height="26" rx="13" fill="#0b0f12"/>
+    <path d="M606 300l54 13-54 13z" fill="#0b0f12"/>
+    <circle cx="560" cy="313" r="9" fill="#c9f75a"/>
+  </g>
+
+  <g>
+    <path d="M420 430c0-34 28-60 62-60h60c34 0 62 26 62 60v24H420z" fill="#c9f75a"/>
+    <path d="M444 394h116" stroke="#101503" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="446" cy="430" r="12" fill="#101503"/>
+    <circle cx="572" cy="430" r="12" fill="#101503"/>
+  </g>
+
+  <path d="M214 300l30-30 26 26-30 30z" fill="#0b0f12"/>
+  <path d="M244 270l18-18 22 22-18 18z" fill="#c9f75a"/>
+</svg>

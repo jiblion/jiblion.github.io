@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="صورة شخصية مؤقتة">
+  <rect width="800" height="1000" fill="#e7e7e1" />
+  <g fill="none" stroke="#14161a" stroke-width="3" opacity="0.58">
+    <circle cx="400" cy="372" r="146" />
+    <path d="M184 868c0-119 97-216 216-216s216 97 216 216" />
+  </g>
+  <g fill="none" stroke="#14161a" stroke-width="2" opacity="0.22">
+    <path d="M88 120h96M88 120v96" />
+    <path d="M712 880h-96M712 880v-96" />
+  </g>
+  <rect x="604" y="700" width="108" height="108" fill="#1f3a93" />
+</svg>

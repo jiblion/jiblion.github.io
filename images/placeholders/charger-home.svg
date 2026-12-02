@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="شاحن منزلي جداري">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f6ef"/>
+      <stop offset="100%" stop-color="#e3e8db"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c262d"/>
+      <stop offset="100%" stop-color="#0e151a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g stroke="#0b0f12" stroke-opacity="0.05" stroke-width="1">
+    <path d="M100 0v600M200 0v600M300 0v600M400 0v600M500 0v600M600 0v600M700 0v600"/>
+    <path d="M0 100h800M0 200h800M0 300h800M0 400h800M0 500h800"/>
+  </g>
+  <circle cx="470" cy="280" r="200" fill="#c9f75a" fill-opacity="0.4"/>
+  <path d="M180 470h460" stroke="#0b0f12" stroke-opacity="0.15" stroke-width="3" stroke-linecap="round"/>
+
+  <g>
+    <rect x="290" y="120" width="230" height="320" rx="30" fill="url(#body)"/>
+    <rect x="316" y="150" width="178" height="112" rx="14" fill="#0b0f12" stroke="#c9f75a" stroke-width="3"/>
+    <path d="M340 186h70M340 208h110M340 230h48" stroke="#c9f75a" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="462" cy="228" r="12" fill="#c9f75a"/>
+    <rect x="330" y="292" width="150" height="10" rx="5" fill="#ffffff" fill-opacity="0.18"/>
+    <rect x="330" y="314" width="104" height="10" rx="5" fill="#ffffff" fill-opacity="0.12"/>
+    <circle cx="405" cy="372" r="30" fill="#c9f75a"/>
+    <path d="M410 354l-20 26h14l-5 20 20-27h-14z" fill="#101503"/>
+    <rect x="366" y="416" width="78" height="8" rx="4" fill="#ffffff" fill-opacity="0.14"/>
+  </g>
+
+  <path d="M520 360c62 8 74 66 26 84s-110-2-136-46" fill="none" stroke="#0b0f12" stroke-width="12" stroke-linecap="round"/>
+  <path d="M520 360c62 8 74 66 26 84s-110-2-136-46" fill="none" stroke="#c9f75a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="380" y="386" width="30" height="42" rx="8" fill="#0b0f12"/>
+  <circle cx="395" cy="404" r="6" fill="#c9f75a"/>
+</svg>

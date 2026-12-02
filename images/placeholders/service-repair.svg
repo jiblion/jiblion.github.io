@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="فحص وإصلاح الأعطال">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f6ef"/>
+      <stop offset="100%" stop-color="#e3e8db"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c262d"/>
+      <stop offset="100%" stop-color="#0e151a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g stroke="#0b0f12" stroke-opacity="0.05" stroke-width="1">
+    <path d="M100 0v600M200 0v600M300 0v600M400 0v600M500 0v600M600 0v600M700 0v600"/>
+    <path d="M0 100h800M0 200h800M0 300h800M0 400h800M0 500h800"/>
+  </g>
+  <circle cx="400" cy="300" r="205" fill="#c9f75a" fill-opacity="0.4"/>
+
+  <g>
+    <rect x="300" y="130" width="200" height="270" rx="28" fill="url(#body)"/>
+    <rect x="326" y="160" width="148" height="88" rx="10" fill="#0b0f12" stroke="#c9f75a" stroke-width="3"/>
+    <path d="M348 188h50M348 208h86M348 228h34" stroke="#c9f75a" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="400" cy="298" r="26" fill="#ffffff" fill-opacity="0.08" stroke="#c9f75a" stroke-width="3"/>
+    <path d="M404 282l-16 21h11l-4 16 16-21h-11z" fill="#c9f75a"/>
+    <rect x="336" y="346" width="128" height="8" rx="4" fill="#ffffff" fill-opacity="0.14"/>
+    <rect x="356" y="366" width="88" height="8" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+  </g>
+
+  <g transform="rotate(34 560 200)">
+    <rect x="516" y="186" width="96" height="24" rx="12" fill="#0b0f12"/>
+    <path d="M612 186l48 12-48 12z" fill="#0b0f12"/>
+    <circle cx="556" cy="198" r="8" fill="#c9f75a"/>
+  </g>
+
+  <g transform="rotate(-30 210 250)">
+    <rect x="166" y="238" width="90" height="22" rx="11" fill="#c9f75a"/>
+    <rect x="256" y="244" width="60" height="10" rx="5" fill="#0b0f12"/>
+    <path d="M316 249l24-10v20z" fill="#0b0f12"/>
+  </g>
+
+  <g>
+    <circle cx="590" cy="404" r="46" fill="#ffffff" stroke="#0b0f12" stroke-width="4"/>
+    <path d="M590 378v28l20 14" fill="none" stroke="#c9f75a" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="590" cy="404" r="6" fill="#0b0f12"/>
+  </g>
+
+  <path d="M120 520h560" stroke="#0b0f12" stroke-opacity="0.15" stroke-width="3" stroke-linecap="round"/>
+</svg>

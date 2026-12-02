@@ -1,0 +1,141 @@
+(function () {
+    "use strict";
+
+    var toggle = document.querySelector("[data-nav-toggle]");
+    var mobileNav = document.querySelector("[data-mobile-nav]");
+
+    if (toggle && mobileNav) {
+        function closeMobileNav() {
+            if (!mobileNav.classList.contains("is-open")) { return; }
+            mobileNav.classList.remove("is-open");
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.setAttribute("aria-label", "فتح القائمة");
+        }
+
+        toggle.addEventListener("click", function () {
+            var isOpen = mobileNav.classList.toggle("is-open");
+            toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            toggle.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة");
+        });
+
+        mobileNav.addEventListener("click", function (e) {
+            var link = e.target.closest("a");
+            if (link) { closeMobileNav(); }
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") { closeMobileNav(); }
+        });
+
+        document.addEventListener("click", function (e) {
+            if (!mobileNav.classList.contains("is-open")) { return; }
+            if (mobileNav.contains(e.target) || toggle.contains(e.target)) { return; }
+            closeMobileNav();
+        });
+    }
+
+    // Prevent double submission of order forms without blocking validation.
+    var forms = document.querySelectorAll("form[data-submit-once]");
+    forms.forEach(function (form) {
+        form.addEventListener("submit", function () {
+            if (!form.checkValidity()) {
+                return;
+            }
+
+            var button = form.querySelector("[data-submit-button]");
+            if (button) {
+                button.disabled = true;
+                button.textContent = "جارٍ إرسال الطلب...";
+            }
+        });
+    });
+
+    // Filter selects submit their form immediately (no inline handlers: CSP friendly).
+    var autoSubmit = document.querySelectorAll("[data-auto-submit]");
+    autoSubmit.forEach(function (select) {
+        select.addEventListener("change", function () {
+            if (select.form) {
+                select.form.submit();
+            }
+        });
+    });
+
+    // Destructive forms ask for confirmation without inline handlers (CSP friendly).
+    var confirmForms = document.querySelectorAll("form[data-confirm]");
+    confirmForms.forEach(function (form) {
+        form.addEventListener("submit", function (event) {
+            var message = form.getAttribute("data-confirm");
+            if (message && !window.confirm(message)) {
+                event.preventDefault();
+            }
+        });
+    });
+
+    // Numeric inputs: keep the value friendly on mobile keyboards.
+    var phoneInput = document.querySelector("input[data-phone]");
+    if (phoneInput) {
+        phoneInput.addEventListener("input", function () {
+            this.value = this.value.replace(/[^\d+\s-]/g, "");
+        });
+    }
+
+    // Project filters on /work: hide cards that do not match the selected category.
+    var filters = document.querySelectorAll("[data-project-filter]");
+    var projectItems = document.querySelectorAll("[data-project-item]");
+
+    if (filters.length && projectItems.length) {
+        filters.forEach(function (button) {
+            button.addEventListener("click", function () {
+                var value = button.getAttribute("data-project-filter") || "all";
+
+                filters.forEach(function (other) {
+                    other.setAttribute("aria-pressed", other === button ? "true" : "false");
+                });
+
+                projectItems.forEach(function (item) {
+                    var category = item.getAttribute("data-project-category") || "";
+                    item.hidden = value !== "all" && category !== value;
+                });
+            });
+        });
+    }
+
+    // Portrait config: apply from data attributes (no inline styles in HTML, CSP-safe).
+    var portraitFrames = document.querySelectorAll("[data-portrait-frame]");
+    portraitFrames.forEach(function (frame) {
+        var bg = frame.getAttribute("data-bg") || "#14161a";
+        var bgImage = frame.getAttribute("data-bg-image") || "";
+        if (bgImage) {
+            // Only allow local/static paths or simple https urls to avoid injection.
+            if (/^(\/|https:\/\/)/.test(bgImage)) {
+                frame.style.background = "url('" + bgImage.replace(/'/g, "\\'") + "') center / cover no-repeat, " + bg;
+            } else {
+                frame.style.background = bg;
+            }
+        } else {
+            frame.style.background = bg;
+        }
+
+        var img = frame.querySelector("[data-portrait-img]");
+        if (img) {
+            var fit = img.getAttribute("data-fit") || "cover";
+            var posX = img.getAttribute("data-pos-x") || "50%";
+            var posY = img.getAttribute("data-pos-y") || "50%";
+            var scale = parseFloat(img.getAttribute("data-scale") || "1");
+            if (!isFinite(scale) || scale <= 0) { scale = 1; }
+            img.style.objectFit = fit;
+            img.style.objectPosition = posX + " " + posY;
+            img.style.transform = "scale(" + scale + ")";
+        }
+
+        var tone = frame.querySelector("[data-portrait-tone]");
+        if (tone) {
+            var toneColor = tone.getAttribute("data-tone-color") || bg;
+            var toneOpacity = parseFloat(tone.getAttribute("data-tone-opacity") || "0");
+            if (!isFinite(toneOpacity) || toneOpacity < 0) { toneOpacity = 0; }
+            if (toneOpacity > 1) { toneOpacity = 1; }
+            tone.style.background = toneColor;
+            tone.style.opacity = String(toneOpacity);
+        }
+    });
+})();

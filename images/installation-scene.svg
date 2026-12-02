@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-label="مشهد تركيب شاحن في جراج">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f6ef"/>
+      <stop offset="100%" stop-color="#e2e7da"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c262d"/>
+      <stop offset="100%" stop-color="#101820"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="680" fill="url(#bg)"/>
+  <g stroke="#0b0f12" stroke-opacity="0.05" stroke-width="1">
+    <path d="M100 0v680M200 0v680M300 0v680M400 0v680M500 0v680M600 0v680M700 0v680M800 0v680"/>
+    <path d="M0 100h900M0 200h900M0 300h900M0 400h900M0 500h900M0 600h900"/>
+  </g>
+
+  <circle cx="650" cy="240" r="230" fill="#c9f75a" fill-opacity="0.35"/>
+
+  <!-- floor -->
+  <path d="M60 560h780" stroke="#0b0f12" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/>
+  <path d="M120 588h660" stroke="#0b0f12" stroke-opacity="0.07" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- wall panel -->
+  <rect x="120" y="110" width="300" height="380" rx="18" fill="#ffffff" fill-opacity="0.55" stroke="#0b0f12" stroke-opacity="0.08"/>
+  <path d="M150 150h240M150 180h180" stroke="#0b0f12" stroke-opacity="0.12" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- wallbox -->
+  <g>
+    <rect x="176" y="220" width="150" height="210" rx="24" fill="url(#wall)"/>
+    <rect x="196" y="242" width="110" height="66" rx="9" fill="#0b0f12" stroke="#c9f75a" stroke-width="3"/>
+    <path d="M212 262h44M212 278h68" stroke="#c9f75a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="251" cy="336" r="19" fill="#c9f75a"/>
+    <path d="M254 324l-12 16h9l-4 12 12-16h-9z" fill="#101503"/>
+    <rect x="204" y="378" width="94" height="8" rx="4" fill="#ffffff" fill-opacity="0.16"/>
+    <rect x="216" y="398" width="70" height="8" rx="4" fill="#ffffff" fill-opacity="0.1"/>
+  </g>
+
+  <!-- cable -->
+  <path d="M326 380c74 10 74 96 8 104s-104-26-104-64" fill="none" stroke="#0b0f12" stroke-width="12" stroke-linecap="round"/>
+  <path d="M326 380c74 10 74 96 8 104s-104-26-104-64" fill="none" stroke="#c9f75a" stroke-width="4" stroke-linecap="round"/>
+  <rect x="218" y="404" width="32" height="46" rx="9" fill="#0b0f12"/>
+  <circle cx="234" cy="422" r="6" fill="#c9f75a"/>
+
+  <!-- ladder -->
+  <g stroke="#0b0f12" stroke-width="9" stroke-linecap="round">
+    <path d="M486 150v400M566 150v400"/>
+    <path d="M486 210h80M486 270h80M486 330h80M486 390h80M486 450h80"/>
+  </g>
+  <g stroke="#c9f75a" stroke-width="3" stroke-linecap="round" stroke-opacity="0.8">
+    <path d="M486 210h80M486 330h80M486 450h80"/>
+  </g>
+
+  <!-- toolbox -->
+  <g>
+    <rect x="624" y="466" width="170" height="94" rx="14" fill="url(#wall)"/>
+    <path d="M674 466v-18a12 12 0 0 1 12-12h46a12 12 0 0 1 12 12v18" fill="none" stroke="#0b0f12" stroke-width="9"/>
+    <rect x="624" y="500" width="170" height="10" fill="#c9f75a"/>
+    <circle cx="709" cy="530" r="10" fill="#c9f75a"/>
+  </g>
+
+  <!-- cones -->
+  <g>
+    <path d="M790 560l16-58h20l16 58z" fill="#c9f75a"/>
+    <rect x="782" y="554" width="68" height="12" rx="6" fill="#0b0f12"/>
+    <path d="M802 526h28" stroke="#101503" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- check bubble -->
+  <g transform="translate(600 190)">
+    <circle cx="0" cy="0" r="46" fill="#ffffff" stroke="#0b0f12" stroke-opacity="0.08"/>
+    <path d="M-18 0l12 12 24-26" fill="none" stroke="#0b0f12" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

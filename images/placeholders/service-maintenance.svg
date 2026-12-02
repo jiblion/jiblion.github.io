@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="صيانة دورية للشواحن">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f6ef"/>
+      <stop offset="100%" stop-color="#e3e8db"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c262d"/>
+      <stop offset="100%" stop-color="#0e151a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g stroke="#0b0f12" stroke-opacity="0.05" stroke-width="1">
+    <path d="M100 0v600M200 0v600M300 0v600M400 0v600M500 0v600M600 0v600M700 0v600"/>
+    <path d="M0 100h800M0 200h800M0 300h800M0 400h800M0 500h800"/>
+  </g>
+  <circle cx="400" cy="300" r="210" fill="#c9f75a" fill-opacity="0.4"/>
+
+  <g>
+    <path d="M400 110l150 56v126c0 96-64 166-150 196-86-30-150-100-150-196V166z" fill="url(#body)"/>
+    <path d="M400 142l118 44v100c0 76-50 132-118 158-68-26-118-82-118-158V186z" fill="none" stroke="#c9f75a" stroke-width="4"/>
+    <path d="M408 190l-58 84h40l-14 64 62-90h-42z" fill="#c9f75a"/>
+  </g>
+
+  <g>
+    <circle cx="214" cy="402" r="54" fill="#ffffff" stroke="#0b0f12" stroke-width="4"/>
+    <circle cx="214" cy="402" r="42" fill="none" stroke="#0b0f12" stroke-opacity="0.2" stroke-width="3"/>
+    <path d="M214 402l26-24" stroke="#c9f75a" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="214" cy="402" r="7" fill="#0b0f12"/>
+    <path d="M214 348v10M214 446v10M160 402h10M258 402h10" stroke="#0b0f12" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <rect x="560" y="356" width="96" height="96" rx="20" fill="#ffffff" stroke="#0b0f12" stroke-width="4"/>
+    <path d="M584 404l14 14 26-30" fill="none" stroke="#c9f75a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <path d="M120 520h560" stroke="#0b0f12" stroke-opacity="0.15" stroke-width="3" stroke-linecap="round"/>
+</svg>

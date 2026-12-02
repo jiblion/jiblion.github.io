@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="حامل شاحن وكابل">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f6ef"/>
+      <stop offset="100%" stop-color="#e3e8db"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c262d"/>
+      <stop offset="100%" stop-color="#0e151a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g stroke="#0b0f12" stroke-opacity="0.05" stroke-width="1">
+    <path d="M100 0v600M200 0v600M300 0v600M400 0v600M500 0v600M600 0v600M700 0v600"/>
+    <path d="M0 100h800M0 200h800M0 300h800M0 400h800M0 500h800"/>
+  </g>
+  <circle cx="400" cy="300" r="200" fill="#c9f75a" fill-opacity="0.4"/>
+
+  <g>
+    <rect x="300" y="150" width="200" height="120" rx="22" fill="url(#body)"/>
+    <rect x="324" y="174" width="152" height="44" rx="9" fill="#0b0f12" stroke="#c9f75a" stroke-width="2.5"/>
+    <path d="M344 196h56M414 196h36" stroke="#c9f75a" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="400" cy="240" r="10" fill="#c9f75a"/>
+    <rect x="336" y="270" width="128" height="8" rx="4" fill="#ffffff" fill-opacity="0.16"/>
+  </g>
+
+  <path d="M400 270v90" stroke="#0b0f12" stroke-width="10" stroke-linecap="round"/>
+  <path d="M400 360c0 40 52 40 52 0" fill="none" stroke="#0b0f12" stroke-width="10" stroke-linecap="round"/>
+
+  <g>
+    <path d="M240 356c0-22 18-38 40-38h240c22 0 40 16 40 38v44c0 22-18 38-40 38H280c-22 0-40-16-40-38z" fill="#c9f75a"/>
+    <path d="M300 356h200" stroke="#101503" stroke-width="8" stroke-linecap="round"/>
+    <path d="M340 384h120" stroke="#101503" stroke-width="8" stroke-linecap="round" stroke-opacity="0.5"/>
+  </g>
+
+  <path d="M400 476v34" stroke="#0b0f12" stroke-width="10" stroke-linecap="round"/>
+  <path d="M250 524h300" stroke="#0b0f12" stroke-opacity="0.15" stroke-width="3" stroke-linecap="round"/>
+
+  <path d="M570 210c34 0 46 26 30 44s-52 8-52-14 30-30 46-14" fill="none" stroke="#0b0f12" stroke-width="8" stroke-linecap="round"/>
+</svg>
