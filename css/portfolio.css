@@ -21,25 +21,28 @@
 }
 
 :root {
-    --pf-ink: #14161a;
-    --pf-ink-soft: #1c1f24;
-    --pf-paper: #f4f4f1;
-    --pf-surface: #ffffff;
-    --pf-cobalt: #1f3a93;
-    --pf-cobalt-deep: #172d74;
-    --pf-cobalt-soft: #e9edf8;
-    --pf-text: #17191d;
-    --pf-muted: #666b73;
-    --pf-line: #dcdcd6;
-    --pf-line-strong: #c3c3bb;
+    --pf-ink: #edf3fa;
+    --pf-ink-soft: #d7e3f0;
+    --pf-paper: #0b0f14;
+    --pf-surface: #121923;
+    --pf-surface-2: #182233;
+    --pf-cobalt: #5aa9ff;
+    --pf-cobalt-deep: #3b8dff;
+    --pf-cobalt-soft: rgba(90, 169, 255, 0.12);
+    --pf-text: #dbe5f0;
+    --pf-muted: #95a6bc;
+    --pf-line: rgba(255, 255, 255, 0.08);
+    --pf-line-strong: rgba(255, 255, 255, 0.16);
 
     --pf-sans: "Inter", "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
     --pf-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, Consolas, monospace;
 
     --pf-shell: 1200px;
     --pf-header-h: 76px;
-    --pf-radius: 4px;
+    --pf-radius: 14px;
     --pf-ease: cubic-bezier(0.2, 0.6, 0.3, 1);
+    --pf-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    --pf-glow: 0 0 0 1px rgba(90, 169, 255, 0.16), 0 18px 50px rgba(0, 0, 0, 0.35);
 }
 
 html {
@@ -49,12 +52,16 @@ html {
 body.pf {
     font-family: var(--pf-sans);
     color: var(--pf-text);
-    background: var(--pf-paper);
+    background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(90, 169, 255, 0.12), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 0%, rgba(123, 97, 255, 0.08), transparent 55%),
+        var(--pf-paper);
+    min-height: 100vh;
 }
 
 body.pf ::selection {
     background: var(--pf-cobalt);
-    color: #ffffff;
+    color: #08111c;
 }
 
 body.pf :focus-visible {
@@ -88,8 +95,10 @@ body.pf :focus-visible {
     position: sticky;
     top: 0;
     z-index: 60;
-    background: var(--pf-paper);
+    background: rgba(11, 15, 20, 0.78);
     border-bottom: 1px solid var(--pf-line);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
 .pf-header__inner {
@@ -273,12 +282,14 @@ body.pf :focus-visible {
 }
 
 .pf-btn--primary {
-    background: var(--pf-cobalt);
-    color: #ffffff;
+    background: linear-gradient(135deg, var(--pf-cobalt-deep), var(--pf-cobalt));
+    color: #08111c;
+    box-shadow: 0 8px 28px rgba(90, 169, 255, 0.28);
 }
 
 .pf-btn--primary:hover {
-    background: var(--pf-cobalt-deep);
+    filter: brightness(1.06);
+    transform: translateY(-1px);
 }
 
 .pf-btn--ghost {
@@ -305,8 +316,9 @@ body.pf :focus-visible {
 
 .pf-footer {
     margin-top: clamp(64px, 9vw, 120px);
-    background: var(--pf-ink);
-    color: #d7d8d2;
+    background: #080c11;
+    color: #95a6bc;
+    border-top: 1px solid var(--pf-line);
 }
 
 .pf-footer__top {
@@ -317,7 +329,7 @@ body.pf :focus-visible {
 }
 
 .pf-footer__name {
-    color: #ffffff;
+    color: #edf3fa;
     font-weight: 700;
     font-size: 1.15rem;
 }
@@ -327,7 +339,7 @@ body.pf :focus-visible {
     max-width: 40ch;
     font-size: 0.95rem;
     line-height: 1.9;
-    color: #a7aaa3;
+    color: #95a6bc;
 }
 
 .pf-footer__nav,
@@ -340,12 +352,12 @@ body.pf :focus-visible {
 }
 
 .pf-footer a {
-    color: #d7d8d2;
+    color: #95a6bc;
     transition: color 0.16s var(--pf-ease);
 }
 
 .pf-footer a:hover {
-    color: #ffffff;
+    color: #edf3fa;
 }
 
 .pf-footer__bottom {
@@ -497,6 +509,7 @@ body.pf :focus-visible {
     overflow: hidden;
     background: var(--pf-cobalt-soft);
     border: 1px solid var(--pf-line);
+    border-radius: 16px;
 }
 
 .pf-project__media img {
@@ -583,7 +596,7 @@ body.pf :focus-visible {
     font-family: var(--pf-mono);
     font-size: clamp(4.5rem, 11vw, 9rem);
     line-height: 0.9;
-    color: rgba(20, 22, 26, 0.07);
+    color: rgba(255, 255, 255, 0.04);
     pointer-events: none;
 }
 
@@ -611,14 +624,14 @@ body.pf :focus-visible {
 }
 
 .pf-filter:hover {
-    border-color: var(--pf-ink);
+    border-color: rgba(90, 169, 255, 0.4);
     color: var(--pf-ink);
 }
 
 .pf-filter[aria-pressed="true"] {
-    background: var(--pf-ink);
-    border-color: var(--pf-ink);
-    color: #ffffff;
+    background: var(--pf-cobalt);
+    border-color: var(--pf-cobalt);
+    color: #08111c;
 }
 
 .pf-empty {
@@ -844,8 +857,10 @@ body.pf :focus-visible {
     justify-content: space-between;
     gap: 24px;
     padding: clamp(26px, 4vw, 44px);
-    background: var(--pf-ink);
-    border-radius: 6px;
+    background: linear-gradient(135deg, rgba(90, 169, 255, 0.14), rgba(123, 97, 255, 0.08)), var(--pf-surface);
+    border: 1px solid var(--pf-line);
+    border-radius: 20px;
+    box-shadow: var(--pf-glow);
 }
 
 .pf-cta .pf-eyebrow {
@@ -917,8 +932,32 @@ body.pf :focus-visible {
 /* ================================================================== Home ==== */
 
 .pf-home-hero {
+    position: relative;
     padding-block: clamp(46px, 7vw, 92px) clamp(46px, 6vw, 82px);
     border-bottom: 1px solid var(--pf-line);
+    overflow: clip;
+}
+
+.pf-home-hero::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    inset-inline-start: -80px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(90, 169, 255, 0.18), transparent 68%);
+    pointer-events: none;
+}
+
+.pf-home-hero::after {
+    content: "";
+    position: absolute;
+    bottom: -160px;
+    inset-inline-end: -60px;
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(123, 97, 255, 0.12), transparent 70%);
+    pointer-events: none;
 }
 
 .pf-home-hero__grid {
@@ -1012,8 +1051,17 @@ body.pf :focus-visible {
 .pf-portrait__frame {
     position: relative;
     overflow: hidden;
-    border: 1px solid var(--pf-line-strong);
+    border: 1px solid rgba(90, 169, 255, 0.2);
     aspect-ratio: 4 / 5;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+.pf-portrait__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(11, 15, 20, 0.22));
+    pointer-events: none;
 }
 
 .pf-portrait__frame[data-shape="arch"] {
@@ -1087,38 +1135,62 @@ body.pf :focus-visible {
 .pf-services {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--pf-line);
+    gap: 18px;
 }
 
 .pf-service {
+    position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: clamp(16px, 2.4vw, 28px);
-    padding-block: clamp(22px, 3vw, 34px);
-    border-bottom: 1px solid var(--pf-line);
+    gap: 18px;
+    padding: 28px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)), var(--pf-surface);
+    border: 1px solid var(--pf-line);
+    border-radius: 20px;
+    transition: transform 0.25s var(--pf-ease), border-color 0.25s var(--pf-ease), box-shadow 0.25s var(--pf-ease);
+    overflow: hidden;
 }
 
-.pf-service:nth-child(odd) {
-    padding-inline-end: clamp(20px, 3vw, 40px);
-    border-inline-end: 1px solid var(--pf-line);
+.pf-service::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(90,169,255,0.45), transparent);
+    opacity: 0;
+    transition: opacity 0.25s var(--pf-ease);
 }
 
-.pf-service:nth-child(even) {
-    padding-inline-start: clamp(20px, 3vw, 40px);
+.pf-service:hover {
+    transform: translateY(-4px);
+    border-color: rgba(90, 169, 255, 0.28);
+    box-shadow: var(--pf-glow);
+}
+
+.pf-service:hover::before {
+    opacity: 1;
 }
 
 .pf-service__index {
-    padding-top: 5px;
+    padding-top: 2px;
     font-family: var(--pf-mono);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     letter-spacing: 0.1em;
-    color: var(--pf-muted);
+    color: var(--pf-cobalt);
 }
 
 .pf-service__icon {
     display: inline-flex;
-    margin-bottom: 10px;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 14px;
+    border-radius: 12px;
     color: var(--pf-cobalt);
+    background: rgba(90, 169, 255, 0.1);
+    border: 1px solid rgba(90, 169, 255, 0.14);
 }
 
 .pf-service__icon svg {
@@ -1127,15 +1199,15 @@ body.pf :focus-visible {
 }
 
 .pf-service__title {
-    font-size: 1.1rem;
+    font-size: 1.12rem;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--pf-ink);
 }
 
 .pf-service__text {
-    margin-top: 8px;
-    line-height: 1.85;
+    margin-top: 10px;
+    line-height: 1.9;
     color: var(--pf-muted);
 }
 
@@ -1159,11 +1231,8 @@ body.pf :focus-visible {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .pf-service,
-    .pf-service:nth-child(odd),
-    .pf-service:nth-child(even) {
-        padding-inline: 0;
-        border-inline-end: 0;
+    .pf-service {
+        padding: 24px;
     }
 
     .pf-section-head {
@@ -1259,22 +1328,23 @@ a.pf-contact__card:hover {
     min-height: 48px;
     padding: 0 16px 0 12px;
     border-radius: 999px;
-    border: 1px solid rgba(20, 22, 26, 0.08);
-    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--pf-line-strong);
+    background: rgba(18, 25, 35, 0.92);
     color: var(--pf-ink);
     font-size: 0.92rem;
     font-weight: 700;
     line-height: 1;
-    box-shadow: 0 8px 24px rgba(20, 22, 26, 0.08);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     transition: transform 0.2s var(--pf-ease), box-shadow 0.2s var(--pf-ease),
         background 0.2s var(--pf-ease), border-color 0.2s var(--pf-ease), color 0.2s var(--pf-ease);
 }
 
 .pf-dock__btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(20, 22, 26, 0.12);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+    border-color: rgba(90, 169, 255, 0.35);
 }
 
 .pf-dock__btn:focus-visible {
@@ -1298,21 +1368,20 @@ a.pf-contact__card:hover {
 }
 
 .pf-dock__btn--wa {
-    background: var(--pf-cobalt);
-    color: #ffffff;
-    border-color: var(--pf-cobalt);
-    box-shadow: 0 10px 28px rgba(31, 58, 147, 0.28);
+    background: linear-gradient(135deg, var(--pf-cobalt-deep), var(--pf-cobalt));
+    color: #08111c;
+    border-color: transparent;
+    box-shadow: 0 10px 28px rgba(90, 169, 255, 0.28);
     animation: pf-dock-in 0.55s var(--pf-ease) both, pf-dock-float 5.5s ease-in-out 1.2s infinite;
 }
 
 .pf-dock__btn--wa .pf-dock__icon {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(8, 17, 28, 0.12);
 }
 
 .pf-dock__btn--wa:hover {
-    background: var(--pf-cobalt-deep);
-    border-color: var(--pf-cobalt-deep);
-    box-shadow: 0 14px 32px rgba(31, 58, 147, 0.34);
+    filter: brightness(1.06);
+    box-shadow: 0 14px 32px rgba(90, 169, 255, 0.36);
 }
 
 .pf-dock__btn--wa::after {
@@ -1320,7 +1389,7 @@ a.pf-contact__card:hover {
     position: absolute;
     inset: -4px;
     border-radius: 999px;
-    border: 1px solid rgba(31, 58, 147, 0.35);
+    border: 1px solid rgba(90, 169, 255, 0.35);
     opacity: 0;
     pointer-events: none;
     animation: pf-dock-pulse 1.8s ease-out 0.7s 1;
