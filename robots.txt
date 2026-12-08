@@ -1,6 +1,4 @@
-﻿User-agent: *
-Disallow: /admin
-Disallow: /orders
+User-agent: *
 Allow: /
 
-Sitemap: http://localhost:5100/sitemap.xml
+Sitemap: https://omeky5061-creator.github.io/sitemap.xml

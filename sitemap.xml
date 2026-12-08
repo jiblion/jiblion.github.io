@@ -1,43 +1,35 @@
-﻿<?xml version="1.0" encoding="utf-16"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>http://localhost:5100/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://omeky5061-creator.github.io/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>http://localhost:5100/work</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://omeky5061-creator.github.io/about/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>http://localhost:5100/about</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://omeky5061-creator.github.io/contact/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>http://localhost:5100/contact</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://omeky5061-creator.github.io/work/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>http://localhost:5100/work/ecar</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://omeky5061-creator.github.io/work/ecar/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>http://localhost:5100/work/posc</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://omeky5061-creator.github.io/work/posc/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>http://localhost:5100/work/3kar</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://omeky5061-creator.github.io/work/3kar/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
-    <loc>http://localhost:5100/work/shoes-store</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://omeky5061-creator.github.io/work/shoes-store/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>
