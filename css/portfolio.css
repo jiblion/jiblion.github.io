@@ -1650,3 +1650,429 @@ a.pf-contact__card:hover {
     border-radius: 16px;
     background: #05070a;
 }
+
+/* ======================================================== Visual polish --- */
+
+/* ---- Global finish --------------------------------------------------- */
+@media (pointer: fine) {
+    html {
+        scrollbar-color: #24344a #0b0f14;
+        scrollbar-width: thin;
+    }
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #0b0f14;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #24344a;
+        border: 2px solid #0b0f14;
+        border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #33496a;
+    }
+}
+
+h1, h2, h3,
+.pf-title,
+.pf-section-head__title,
+.pf-home-hero__title {
+    text-wrap: balance;
+}
+
+/* Arabic script reads better without tight tracking. */
+.pf-home-hero__title,
+.pf-title,
+.pf-section-head__title,
+.pf-project__title,
+.pf-service__title,
+.pf-block__title {
+    letter-spacing: normal;
+}
+
+/* ---- Header ---------------------------------------------------------- */
+.pf-header {
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.pf-header::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(90, 169, 255, 0.5) 25%, rgba(123, 97, 255, 0.45) 75%, transparent);
+    pointer-events: none;
+}
+
+.pf-brand__name {
+    font-size: 1.06rem;
+    letter-spacing: 0.01em;
+}
+
+.pf-brand__mark {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.45);
+    transition: box-shadow 0.2s var(--pf-ease), transform 0.2s var(--pf-ease);
+}
+
+.pf-brand:hover .pf-brand__mark {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px rgba(90, 169, 255, 0.45), 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.pf-nav__link {
+    border-radius: 8px;
+    transition: color 0.16s var(--pf-ease), background 0.16s var(--pf-ease);
+}
+
+.pf-nav__link:hover {
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.pf-nav__link.is-active::after {
+    border-radius: 2px;
+    box-shadow: 0 0 12px rgba(90, 169, 255, 0.75);
+}
+
+.pf-header__cta {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 20px rgba(59, 141, 255, 0.28);
+}
+
+/* ---- Buttons --------------------------------------------------------- */
+.pf-btn {
+    position: relative;
+    overflow: hidden;
+    transition: background 0.18s var(--pf-ease), color 0.18s var(--pf-ease),
+        border-color 0.18s var(--pf-ease), transform 0.18s var(--pf-ease),
+        box-shadow 0.18s var(--pf-ease);
+}
+
+.pf-btn svg {
+    flex: 0 0 auto;
+    transition: transform 0.2s var(--pf-ease);
+}
+
+.pf-btn--primary {
+    background: linear-gradient(135deg, #8cc7ff, #58a6ff 45%, #3b8dff);
+    color: #04101f;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 26px rgba(59, 141, 255, 0.3);
+}
+
+.pf-btn--primary:hover {
+    filter: none;
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 14px 34px rgba(59, 141, 255, 0.4);
+}
+
+.pf-btn--primary:active {
+    transform: translateY(0);
+}
+
+.pf-btn--ghost {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.pf-btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.42);
+}
+
+.pf-btn--ghost:hover svg {
+    transform: translateX(-2px);
+}
+
+.pf-cta .pf-btn--ghost:hover svg {
+    transform: translateX(-3px);
+}
+
+/* ---- Home hero ------------------------------------------------------- */
+.pf-home-hero {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+    background-size: 54px 54px;
+    background-position: center -8px;
+}
+
+.pf-home-hero__lead {
+    color: #a5b4c7;
+}
+
+.pf-home-hero__audience li {
+    background: rgba(255, 255, 255, 0.02);
+    transition: color 0.18s var(--pf-ease), border-color 0.18s var(--pf-ease),
+        transform 0.18s var(--pf-ease), background 0.18s var(--pf-ease);
+}
+
+.pf-home-hero__audience li:hover {
+    color: var(--pf-ink);
+    border-color: rgba(90, 169, 255, 0.45);
+    background: rgba(90, 169, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+.pf-tags li {
+    border-radius: 999px;
+    padding: 5px 11px;
+}
+
+/* ---- Brand poster ---------------------------------------------------- */
+.pf-portrait--brand .pf-portrait__frame {
+    border-color: rgba(90, 169, 255, 0.28);
+    border-radius: 22px;
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.04),
+        0 0 60px rgba(59, 141, 255, 0.12);
+    animation: pf-poster-float 9s ease-in-out infinite;
+}
+
+.pf-portrait--brand .pf-portrait__frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 62% 48% at 50% 38%, rgba(90, 169, 255, 0.24), transparent 70%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 30%);
+    pointer-events: none;
+}
+
+.pf-portrait--brand .pf-portrait__frame img {
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.55));
+}
+
+.pf-poster__caption {
+    position: absolute;
+    z-index: 2;
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: clamp(26px, 5vw, 36px) 16px 16px;
+    text-align: center;
+    background: linear-gradient(180deg, transparent, rgba(5, 7, 10, 0.92) 58%);
+    pointer-events: none;
+}
+
+.pf-poster__caption::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    margin-bottom: 3px;
+    background: linear-gradient(90deg, transparent, rgba(90, 169, 255, 0.8), transparent);
+}
+
+.pf-poster__word {
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #f4f8ff;
+}
+
+.pf-poster__tag {
+    font-family: var(--pf-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.22em;
+    color: rgba(190, 208, 230, 0.72);
+    direction: ltr;
+}
+
+@keyframes pf-poster-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-portrait--brand .pf-portrait__frame {
+        animation: none;
+    }
+}
+
+/* ---- Section heads & page heads --------------------------------------- */
+.pf-page-head {
+    position: relative;
+}
+
+.pf-page-head::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -40px;
+    inset-inline-end: -60px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(90, 169, 255, 0.1), transparent 70%);
+    pointer-events: none;
+}
+
+.pf-lead {
+    color: #a5b4c7;
+}
+
+/* ---- Project cards --------------------------------------------------- */
+.pf-project__media {
+    border-radius: 18px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.3s var(--pf-ease), box-shadow 0.3s var(--pf-ease);
+}
+
+.pf-project:hover .pf-project__media {
+    border-color: rgba(90, 169, 255, 0.35);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(90, 169, 255, 0.12);
+}
+
+.pf-project__flag {
+    border-radius: 999px;
+    padding: 2px 9px;
+    background: rgba(90, 169, 255, 0.14);
+}
+
+.pf-project__cta svg {
+    transition: transform 0.2s var(--pf-ease);
+}
+
+/* ---- Services -------------------------------------------------------- */
+.pf-service__icon {
+    background: linear-gradient(135deg, rgba(90, 169, 255, 0.18), rgba(123, 97, 255, 0.1));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.pf-service__index {
+    font-weight: 700;
+    opacity: 0.9;
+}
+
+.pf-service::after {
+    content: "";
+    position: absolute;
+    inset-block-start: -40%;
+    inset-inline-end: -30%;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(90, 169, 255, 0.1), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.25s var(--pf-ease);
+    pointer-events: none;
+}
+
+.pf-service:hover::after {
+    opacity: 1;
+}
+
+/* ---- Case study ------------------------------------------------------ */
+.pf-case__cover {
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.pf-case__aside {
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 60%), var(--pf-surface);
+}
+
+.pf-case__badge {
+    border-radius: 999px;
+    padding: 3px 10px;
+}
+
+.pf-gallery__item {
+    border-radius: 14px;
+    transition: border-color 0.2s var(--pf-ease), transform 0.2s var(--pf-ease);
+}
+
+.pf-gallery__item:hover {
+    border-color: rgba(90, 169, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* ---- Contact & CTA --------------------------------------------------- */
+.pf-contact__card {
+    border-radius: 18px;
+    transition: border-color 0.2s var(--pf-ease), transform 0.2s var(--pf-ease),
+        background 0.2s var(--pf-ease);
+}
+
+a.pf-contact__card:hover {
+    transform: translateY(-2px);
+    background: var(--pf-surface-2);
+}
+
+.pf-cta {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background:
+        radial-gradient(ellipse 60% 120% at 85% 0%, rgba(90, 169, 255, 0.2), transparent 60%),
+        linear-gradient(135deg, rgba(90, 169, 255, 0.14), rgba(123, 97, 255, 0.08)),
+        var(--pf-surface);
+}
+
+.pf-cta::after {
+    content: "";
+    position: absolute;
+    inset-block: -30%;
+    inset-inline-end: -4%;
+    width: 300px;
+    height: 300px;
+    background: url("/images/brand/jiblion-mark.webp") center / contain no-repeat;
+    opacity: 0.08;
+    pointer-events: none;
+}
+
+.pf-cta > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---- Footer ---------------------------------------------------------- */
+.pf-footer {
+    position: relative;
+    background:
+        radial-gradient(ellipse 50% 60% at 50% 0%, rgba(90, 169, 255, 0.06), transparent 60%),
+        #080c11;
+}
+
+.pf-footer::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(90, 169, 255, 0.35), transparent);
+}
+
+.pf-footer__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pf-footer__name::before {
+    content: "";
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: url("/images/brand/jiblion-mark.webp") center / cover no-repeat;
+}
+
+.pf-footer__nav a,
+.pf-footer__contact a {
+    width: fit-content;
+}
+
+.pf-footer__bottom {
+    color: #7f93aa;
+}
+
+/* ---- Floating contact buttons ---------------------------------------- */
+@media (max-width: 760px) {
+    .pf-dock__btn {
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+}
