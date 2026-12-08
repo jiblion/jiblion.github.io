@@ -183,7 +183,43 @@
         if (label.length > 70) { label = label.slice(0, 67) + "…"; }
         if (label) {
             var text = "مرحباً، شاهدت صفحة «" + label + "» على موقع JibLion وأريد مناقشة مشروع.";
+            if (document.documentElement.lang === "en") {
+                text = "Hello, I saw the “" + label + "” page on the JibLion website and I'd like to discuss a project.";
+            }
             waLink.href = "https://wa.me/201050402834?text=" + encodeURIComponent(text);
+        }
+    }
+
+    // Language bar after an automatic language switch.
+    var langBarFlag = null;
+    try { langBarFlag = sessionStorage.getItem("jiblion-langbar"); } catch (e) {}
+    if (langBarFlag) {
+        try { sessionStorage.removeItem("jiblion-langbar"); } catch (e) {}
+        var isEn = document.documentElement.lang === "en";
+        var otherPath = isEn
+            ? (location.pathname.replace(/^\/en(\/|$)/, "/") || "/")
+            : ("/en" + (location.pathname === "/" ? "/" : location.pathname));
+        var bar = document.createElement("div");
+        bar.className = "pf-langbar";
+        bar.setAttribute("dir", isEn ? "ltr" : "rtl");
+        if (isEn) {
+            bar.innerHTML = '<span>You are browsing in English based on your device.</span>' +
+                '<a href="' + otherPath + '?lang=ar" data-lang-switch data-lang="ar">اقرأ بالعربية</a>' +
+                '<button type="button" aria-label="Close language notice">×</button>';
+        } else {
+            bar.innerHTML = '<span>تم تحويلك حسب لغة جهازك.</span>' +
+                '<a href="' + otherPath + '?lang=en" data-lang-switch data-lang="en">Read in English</a>' +
+                '<button type="button" aria-label="إغلاق تنبيه اللغة">×</button>';
+        }
+        var headerEl = document.querySelector(".pf-header");
+        if (headerEl && headerEl.parentNode) {
+            headerEl.parentNode.insertBefore(bar, headerEl);
+        } else {
+            document.body.insertBefore(bar, document.body.firstChild);
+        }
+        var barClose = bar.querySelector("button");
+        if (barClose) {
+            barClose.addEventListener("click", function () { bar.remove(); });
         }
     }
 })();

@@ -2778,3 +2778,96 @@ a.pf-contact__card:hover {
     .pf-sitemap { grid-template-columns: 1fr; }
     .pf-article__cta { align-items: flex-start; }
 }
+
+/* ==================================================== Language switch == */
+.pf-lang {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--pf-line-strong);
+    border-radius: 999px;
+    color: var(--pf-ink-soft);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    transition: border-color 0.2s var(--pf-ease), color 0.2s var(--pf-ease), background 0.2s var(--pf-ease);
+}
+
+.pf-lang:hover {
+    border-color: rgba(90, 169, 255, 0.4);
+    color: var(--pf-cobalt);
+    background: rgba(90, 169, 255, 0.08);
+}
+
+.pf-langbar {
+    position: relative;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 9px 16px;
+    background: linear-gradient(90deg, rgba(59, 141, 255, 0.16), rgba(90, 169, 255, 0.07));
+    border-bottom: 1px solid rgba(90, 169, 255, 0.25);
+    font-size: 0.84rem;
+    color: var(--pf-ink-soft);
+}
+
+.pf-langbar a { color: var(--pf-cobalt); font-weight: 700; }
+.pf-langbar a:hover { text-decoration: underline; }
+
+.pf-langbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--pf-muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pf-langbar button:hover { color: var(--pf-ink); background: rgba(255, 255, 255, 0.06); }
+
+/* English (left-to-right) mirroring */
+[dir="ltr"] .pf-dock {
+    left: auto;
+    right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+[dir="ltr"] .pf-dock__panel {
+    left: auto;
+    right: 0;
+    transform-origin: bottom right;
+}
+
+[dir="ltr"] .pf-top {
+    right: auto;
+    left: max(16px, env(safe-area-inset-left, 0px));
+}
+
+[dir="ltr"] .pf-link svg,
+[dir="ltr"] .pf-article-card__more svg,
+[dir="ltr"] .pf-mobile__link svg,
+[dir="ltr"] .pf-project-nav__card--prev svg,
+[dir="ltr"] .pf-project-nav__card--next svg {
+    transform: scaleX(-1);
+}
+
+[dir="ltr"] .pf-option-number,
+[dir="ltr"] .pf-section-index { letter-spacing: 0.08em; }
+
+@media (max-width: 760px) {
+    [dir="ltr"] .pf-dock { right: max(12px, env(safe-area-inset-right, 0px)); }
+    [dir="ltr"] .pf-top { left: max(12px, env(safe-area-inset-left, 0px)); }
+}
