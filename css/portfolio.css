@@ -695,6 +695,52 @@ body.pf :focus-visible {
     height: auto;
 }
 
+.pf-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.pf-gallery__item {
+    margin: 0;
+    border: 1px solid var(--pf-line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--pf-cobalt-soft);
+}
+
+.pf-gallery__item img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.pf-gallery__item figcaption {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.pf-gallery__item--full {
+    grid-column: 1 / -1;
+}
+
+.pf-gallery__full summary {
+    cursor: pointer;
+    padding: 12px 16px;
+    font-weight: 600;
+}
+
+.pf-gallery__full[open] summary {
+    border-bottom: 1px solid var(--pf-line);
+}
+
+@media (max-width: 640px) {
+    .pf-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
 .pf-case__layout {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
