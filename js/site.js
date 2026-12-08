@@ -159,4 +159,31 @@
             tone.style.opacity = String(toneOpacity);
         }
     });
+
+    // Back to top: appears after the visitor scrolls down.
+    var topButton = document.querySelector("[data-back-to-top]");
+    if (topButton) {
+        var toggleTop = function () {
+            topButton.classList.toggle("is-visible", window.scrollY > 520);
+        };
+        window.addEventListener("scroll", toggleTop, { passive: true });
+        topButton.addEventListener("click", function () {
+            var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+        });
+        toggleTop();
+    }
+
+    // WhatsApp: mention the page the visitor is looking at.
+    var waLink = document.querySelector(".pf-dock__option--wa");
+    if (waLink) {
+        var heading = document.querySelector("h1");
+        var label = (heading ? heading.textContent : document.title.split("|")[0]) || "";
+        label = label.replace(/\s+/g, " ").trim();
+        if (label.length > 70) { label = label.slice(0, 67) + "…"; }
+        if (label) {
+            var text = "مرحباً، شاهدت صفحة «" + label + "» على موقع JibLion وأريد مناقشة مشروع.";
+            waLink.href = "https://wa.me/201050402834?text=" + encodeURIComponent(text);
+        }
+    }
 })();
