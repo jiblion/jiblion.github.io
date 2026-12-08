@@ -34,6 +34,27 @@
         });
     }
 
+    // Contact dock: one button that opens phone, WhatsApp and Facebook.
+    var contactDock = document.querySelector("[data-contact-dock]");
+    if (contactDock) {
+        var contactMenu = contactDock.querySelector("details");
+        if (contactMenu) {
+            document.addEventListener("click", function (e) {
+                if (contactMenu.open && !contactDock.contains(e.target)) {
+                    contactMenu.open = false;
+                }
+            });
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && contactMenu.open) {
+                    contactMenu.open = false;
+                    var trigger = contactMenu.querySelector("summary");
+                    if (trigger) { trigger.focus(); }
+                }
+            });
+        }
+    }
+
     // Prevent double submission of order forms without blocking validation.
     var forms = document.querySelectorAll("form[data-submit-once]");
     forms.forEach(function (form) {
