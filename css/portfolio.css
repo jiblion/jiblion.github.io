@@ -2147,7 +2147,7 @@ a.pf-contact__card:hover {
     position: relative;
     z-index: 1;
     border-radius: 9px;
-    animation: pf-mark-breathe 6.5s ease-in-out infinite;
+    animation: pf-mark-life 10s ease-in-out 1.2s infinite;
 }
 
 /* Orbiting light around the mark */
@@ -2189,16 +2189,21 @@ a.pf-contact__card:hover {
 
 .pf-brand:hover .pf-brand__mark::before { animation-duration: 1.8s, 1.8s; }
 .pf-brand:hover .pf-brand__mark::after { animation-duration: 2.6s; }
-.pf-brand:hover .pf-brand__mark img { animation-duration: 2.6s; }
 
 @keyframes pf-mark-orbit {
     to { transform: rotate(1turn); }
 }
 
-@keyframes pf-mark-breathe {
-    0%, 100% { transform: scale(1) rotate(0deg); }
-    35% { transform: scale(1.05) rotate(-1.2deg); }
-    70% { transform: scale(1.02) rotate(1.2deg); }
+@keyframes pf-mark-life {
+    0% { transform: scale(1) rotate(0deg); }
+    1.5% { transform: scale(1.09) rotate(-2.2deg); }
+    3% { transform: scale(1.035) rotate(1.8deg); }
+    4.5% { transform: scale(1.08) rotate(-1.3deg); }
+    6% { transform: scale(1.04) rotate(1deg); }
+    8% { transform: scale(1.02) rotate(0deg); }
+    30% { transform: scale(1.045) rotate(-0.8deg); }
+    60% { transform: scale(1.02) rotate(0.8deg); }
+    100% { transform: scale(1) rotate(0deg); }
 }
 
 @keyframes pf-mark-glow {
@@ -2270,13 +2275,88 @@ a.pf-contact__card:hover {
 }
 
 .pf-portrait--brand .pf-portrait__frame img {
-    animation: pf-mark-breathe 8s ease-in-out infinite;
+    animation: pf-mark-life 10s ease-in-out 1.2s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .pf-portrait--brand .pf-portrait__frame::before,
     .pf-portrait--brand .pf-portrait__frame::after,
     .pf-portrait--brand .pf-portrait__frame img {
+        animation: none !important;
+    }
+}
+
+/* ---- Roar moment (golden burst from the lion's mouth) ----------------- */
+.pf-roar {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    --roar-scale: 1.55;
+}
+
+.pf-roar::before,
+.pf-roar::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+}
+
+/* Golden flash over the mouth */
+.pf-roar::before {
+    inset: 0;
+    background: radial-gradient(circle at 50% 62%,
+        rgba(255, 226, 150, 0.95),
+        rgba(255, 183, 77, 0.45) 26%,
+        rgba(255, 160, 60, 0.16) 48%,
+        transparent 66%);
+    mix-blend-mode: screen;
+    opacity: 0;
+    animation: pf-roar-flash 10s ease-out 1.2s infinite both;
+}
+
+/* Shockwave ring */
+.pf-roar::after {
+    inset: 8%;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 205, 110, 0.9);
+    box-shadow: 0 0 18px rgba(255, 190, 80, 0.45), inset 0 0 12px rgba(255, 190, 80, 0.3);
+    opacity: 0;
+    animation: pf-roar-wave 10s ease-out 1.2s infinite both;
+}
+
+.pf-brand__mark .pf-roar {
+    --roar-scale: 1.6;
+}
+
+.pf-portrait--brand .pf-portrait__frame .pf-roar {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: calc(100% - 2 * clamp(14px, 3vw, 30px));
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    --roar-scale: 1.26;
+}
+
+@keyframes pf-roar-flash {
+    0%, 0.8%, 9%, 100% { opacity: 0; }
+    2% { opacity: 0.95; }
+    3.5% { opacity: 0.22; }
+    5% { opacity: 0.72; }
+    7% { opacity: 0.12; }
+}
+
+@keyframes pf-roar-wave {
+    0% { opacity: 0; transform: scale(0.72); }
+    1.2% { opacity: 0.8; }
+    8% { opacity: 0; transform: scale(var(--roar-scale, 1.5)); }
+    100% { opacity: 0; transform: scale(var(--roar-scale, 1.5)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pf-roar::before,
+    .pf-roar::after {
         animation: none !important;
     }
 }
