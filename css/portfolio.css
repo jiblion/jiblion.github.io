@@ -1,4 +1,4 @@
-﻿/* ============================================================================
+/* ============================================================================
    portfolio.css — identity layer for the personal portfolio
    ----------------------------------------------------------------------------
    Loaded after site.css. It only adds `pf-` scoped components and a thin set
@@ -1610,4 +1610,43 @@ a.pf-contact__card:hover {
     display: grid;
     gap: 8px;
     align-content: start;
+}
+
+/* ---------------------------------------------------------------- JibLion brand */
+.pf-brand__mark {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #05070a;
+}
+.pf-brand__mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.pf-brand__mark::after {
+    display: none;
+}
+.pf-portrait--brand .pf-portrait__frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(14px, 3vw, 30px);
+    background: #05070a;
+}
+.pf-portrait--brand .pf-portrait__frame::after {
+    display: none;
+}
+.pf-portrait--brand .pf-portrait__frame img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+.pf-about-photo--brand img {
+    filter: none;
+    border-radius: 16px;
+    background: #05070a;
 }
