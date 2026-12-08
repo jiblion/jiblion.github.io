@@ -2871,3 +2871,254 @@ a.pf-contact__card:hover {
     [dir="ltr"] .pf-dock { right: max(12px, env(safe-area-inset-right, 0px)); }
     [dir="ltr"] .pf-top { left: max(12px, env(safe-area-inset-left, 0px)); }
 }
+
+/* ============================================= Mobile app bar (tab bar) == */
+/* Bottom tab navigation on phones only. Desktop keeps the classic header. */
+
+.pf-tabbar {
+    display: none;
+}
+
+.pf-back {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    :root {
+        --pf-tabbar-h: 58px;
+    }
+
+    body.pf {
+        font-size: 15.5px;
+        line-height: 1.7;
+    }
+
+    /* ---- The bar ------------------------------------------------------- */
+    .pf-tabbar {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 75;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        height: calc(var(--pf-tabbar-h) + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        background: rgba(8, 12, 17, 0.94);
+        border-top: 1px solid var(--pf-line);
+        box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+    }
+
+    .pf-tabbar__link {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-height: 44px;
+        color: var(--pf-muted);
+        font-size: 0.66rem;
+        font-weight: 600;
+        line-height: 1.1;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.16s var(--pf-ease);
+    }
+
+    .pf-tabbar__link svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .pf-tabbar__link:active {
+        color: var(--pf-ink);
+    }
+
+    .pf-tabbar__link.is-active,
+    .pf-tabbar__link[aria-current="page"] {
+        color: var(--pf-cobalt);
+    }
+
+    .pf-tabbar__link.is-active::before,
+    .pf-tabbar__link[aria-current="page"]::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 22px;
+        height: 3px;
+        border-radius: 0 0 4px 4px;
+        background: var(--pf-cobalt);
+        transform: translateX(-50%);
+    }
+
+    /* ---- Floating actions sit above the bar ----------------------------- */
+    .pf-dock {
+        left: max(12px, env(safe-area-inset-left, 0px));
+        bottom: calc(var(--pf-tabbar-h) + 12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .pf-dock__trigger {
+        width: 46px;
+        height: 46px;
+        min-height: 46px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    .pf-dock__text,
+    .pf-dock__chevron {
+        display: none;
+    }
+
+    .pf-dock__trigger-icon {
+        width: 100%;
+        height: 100%;
+        background: transparent;
+    }
+
+    .pf-dock__panel {
+        width: min(272px, calc(100vw - 24px));
+    }
+
+    .pf-top {
+        bottom: calc(var(--pf-tabbar-h) + 12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .pf-footer {
+        padding-bottom: calc(var(--pf-tabbar-h) + env(safe-area-inset-bottom, 0px) + 28px);
+    }
+
+    /* ---- App-like back arrow (sub-pages only, injected by site.js) ------ */
+    .pf-back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 auto;
+        border: 1px solid var(--pf-line-strong);
+        border-radius: 50%;
+        color: var(--pf-ink);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .pf-back:active {
+        background: rgba(90, 169, 255, 0.12);
+        border-color: rgba(90, 169, 255, 0.4);
+    }
+
+    .pf-back svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* ---- Typography tuned for phones ------------------------------------ */
+    .pf-home-hero {
+        padding-block: 36px 40px;
+    }
+
+    .pf-home-hero__title {
+        margin-block: 10px 14px;
+        font-size: clamp(1.85rem, 7.2vw, 2.4rem);
+        line-height: 1.12;
+    }
+
+    .pf-home-hero__title--page {
+        font-size: clamp(1.5rem, 5.6vw, 1.85rem);
+    }
+
+    .pf-home-hero__lead {
+        font-size: 0.98rem;
+        line-height: 1.75;
+    }
+
+    .pf-title {
+        font-size: clamp(1.55rem, 5.8vw, 1.95rem);
+        line-height: 1.22;
+    }
+
+    .pf-lead {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+    .pf-section {
+        padding-block: 44px;
+    }
+
+    .pf-section--tight {
+        padding-block: 30px;
+    }
+
+    .pf-section-head {
+        margin-bottom: 22px;
+        gap: 14px;
+    }
+
+    .pf-section-head__title {
+        font-size: clamp(1.3rem, 5vw, 1.55rem);
+        line-height: 1.3;
+    }
+
+    .pf-section-head__lead {
+        font-size: 0.92rem;
+        line-height: 1.8;
+    }
+
+    .pf-page-head {
+        padding-block: 30px 20px;
+    }
+
+    .pf-project {
+        padding-block: 22px;
+        gap: 18px;
+    }
+
+    .pf-project__title {
+        font-size: 1.15rem;
+    }
+
+    .pf-project__summary {
+        font-size: 0.9rem;
+        line-height: 1.8;
+    }
+
+    .pf-service {
+        padding: 20px;
+        gap: 14px;
+        border-radius: 16px;
+    }
+
+    .pf-cta__title {
+        font-size: 1.25rem;
+    }
+
+    .pf-footer {
+        margin-top: 48px;
+    }
+
+    .pf-footer__top {
+        padding-block: 36px 28px;
+    }
+
+    /* iOS zooms into form fields below 16px. */
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 390px) {
+    .pf-home-hero__title { font-size: 1.7rem; }
+    .pf-home-hero__title--page { font-size: 1.4rem; }
+    .pf-section-head__title { font-size: 1.22rem; }
+}
+
+@media print {
+    .pf-tabbar,
+    .pf-back { display: none !important; }
+}

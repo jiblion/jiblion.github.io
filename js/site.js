@@ -190,6 +190,55 @@
         }
     }
 
+    // Bottom tab bar: highlight the tab that matches the current page.
+    var tabbar = document.querySelector("[data-tabbar]");
+    if (tabbar) {
+        var tabPath = location.pathname.replace(/\/index\.html$/, "/");
+        var tabIsEn = /^\/en(\/|$)/.test(tabPath);
+        var tabRest = tabIsEn ? (tabPath.replace(/^\/en(\/|$)/, "/") || "/") : tabPath;
+        var currentTab = null;
+        if (tabRest === "/") { currentTab = "home"; }
+        else if (/^\/work(\/|$)/.test(tabRest)) { currentTab = "work"; }
+        else if (/^\/services(\/|$)/.test(tabRest)) { currentTab = "services"; }
+        else if (/^\/articles(\/|$)/.test(tabRest)) { currentTab = "articles"; }
+        else if (/^\/contact(\/|$)/.test(tabRest)) { currentTab = "contact"; }
+        if (currentTab) {
+            tabbar.querySelectorAll("a[data-tab]").forEach(function (link) {
+                if (link.getAttribute("data-tab") === currentTab) {
+                    link.classList.add("is-active");
+                    link.setAttribute("aria-current", "page");
+                }
+            });
+        }
+    }
+
+    // App-like back arrow on mobile sub-pages (project, article, service detail).
+    var headerInner = document.querySelector(".pf-header__inner");
+    var backPath = location.pathname.replace(/\/index\.html$/, "/");
+    var backIsEn = /^\/en(\/|$)/.test(backPath);
+    var backRest = backIsEn ? (backPath.replace(/^\/en(\/|$)/, "/") || "/") : backPath;
+    var parentHref = null;
+    if (/^\/work\/[^/]+\/$/.test(backRest)) { parentHref = (backIsEn ? "/en" : "") + "/work/"; }
+    else if (/^\/articles\/[^/]+\/$/.test(backRest)) { parentHref = (backIsEn ? "/en" : "") + "/articles/"; }
+    else if (/^\/services\/[^/]+\/$/.test(backRest)) { parentHref = (backIsEn ? "/en" : "") + "/#services"; }
+    if (parentHref && headerInner) {
+        var backLink = document.createElement("a");
+        backLink.className = "pf-back";
+        backLink.href = parentHref;
+        backLink.setAttribute("aria-label", backIsEn ? "Back" : "رجوع");
+        var backRtl = document.documentElement.getAttribute("dir") !== "ltr";
+        backLink.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (backRtl ? "m10 6 6 6-6 6" : "m14 6-6 6 6 6") + '" /></svg>';
+        headerInner.insertBefore(backLink, headerInner.firstChild);
+        if (document.referrer && document.referrer.indexOf(location.origin) === 0) {
+            backLink.addEventListener("click", function (e) {
+                if (window.history.length > 1) {
+                    e.preventDefault();
+                    window.history.back();
+                }
+            });
+        }
+    }
+
     // Language bar after an automatic language switch.
     var langBarFlag = null;
     try { langBarFlag = sessionStorage.getItem("jiblion-langbar"); } catch (e) {}
