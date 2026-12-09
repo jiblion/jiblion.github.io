@@ -271,4 +271,28 @@
             barClose.addEventListener("click", function () { bar.remove(); });
         }
     }
+
+    // Analytics: send contact actions to GA4 (WhatsApp, phone, email, forms).
+    document.addEventListener("click", function (e) {
+        if (typeof window.gtag !== "function") { return; }
+        var link = e.target.closest ? e.target.closest("a[href]") : null;
+        if (!link) { return; }
+        var href = link.getAttribute("href") || "";
+        var eventName = null;
+        if (href.indexOf("wa.me") !== -1) { eventName = "whatsapp_click"; }
+        else if (href.indexOf("tel:") === 0) { eventName = "phone_click"; }
+        else if (href.indexOf("mailto:") === 0) { eventName = "email_click"; }
+        if (eventName) {
+            window.gtag("event", eventName, { link_url: href, page_location: location.href });
+        }
+    });
+
+    document.addEventListener("submit", function (e) {
+        if (typeof window.gtag !== "function") { return; }
+        var form = e.target;
+        window.gtag("event", "form_submit", {
+            form_id: form.id || "",
+            form_destination: form.getAttribute("action") || ""
+        });
+    }, true);
 })();
