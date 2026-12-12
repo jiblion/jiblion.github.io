@@ -1,0 +1,35 @@
+# JibLion
+
+> JibLion (جيب ليون) is a software and technology solutions company based in Egypt. We build e-commerce platforms, company websites, and business management systems.
+
+## الموقع
+- الموقع الرسمي: https://jiblion.github.io/
+- النسخة الإنجليزية: https://jiblion.github.io/en/
+- من نحن: https://jiblion.github.io/about/
+- كيف نعمل: https://jiblion.github.io/how-we-work/
+- التواصل: https://jiblion.github.io/contact/
+
+## الخدمات
+- المتاجر الإلكترونية: https://jiblion.github.io/services/ecommerce/
+- مواقع الشركات والأنشطة: https://jiblion.github.io/services/websites/
+- الأنظمة ولوحات التحكم: https://jiblion.github.io/services/systems/
+
+## الأعمال
+- E-CAR — منصة شواحن السيارات الكهربائية: https://jiblion.github.io/work/ecar/
+- PosC — نظام نقاط بيع: https://jiblion.github.io/work/posc/
+- الإسكان للسكان — موقع عقاري: https://jiblion.github.io/work/3kar/
+- متجر الأحذية (نموذج): https://jiblion.github.io/work/shoes-store/
+
+## المقالات
+- كل المقالات: https://jiblion.github.io/articles/
+
+## التواصل
+- الهاتف وواتساب: +20 105 040 2834
+- البريد الإلكتروني: omarmeky601732@gmail.com
+- فيسبوك: https://www.facebook.com/jiblion/
+- GitHub: https://github.com/jiblion
+
+## ملاحظات
+- اللغات: العربية (الأساسية) والإنجليزية.
+- المنطقة المخدومة: مصر.
+- الموقع ثابت (static) بدون تسجيل دخول أو نماذج، والزوار يتواصلون عبر واتساب أو الهاتف أو البريد.
